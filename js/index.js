@@ -26,9 +26,7 @@ navLinks.forEach(link => {
         }
 
         // Close mobile nav if open
-        if (navBar.classList.contains("show")) {
-            navBar.classList.remove("show");
-        }
+        navBar.classList.remove("show");
     });
 });
 
@@ -39,13 +37,17 @@ const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
 const body = document.body;
 
+// Correct image paths (case-sensitive)
+const moonIcon = "image/moon.jpg";
+const sunIcon = "image/sun.jpg";
+
 // Load saved theme from localStorage
 const savedTheme = localStorage.getItem("theme");
 if (savedTheme === "dark") {
     body.classList.add("dark-mode");
-    themeIcon.src = "image/sun.jpg"; // sun icon for dark mode
+    themeIcon.src = sunIcon; // sun icon shows to switch to light
 } else {
-    themeIcon.src = "image/moon."; // moon icon for light mode
+    themeIcon.src = moonIcon; // moon icon shows to switch to dark
 }
 
 // Toggle theme on button click
@@ -54,14 +56,12 @@ themeToggle.addEventListener("click", () => {
 
     if (body.classList.contains("dark-mode")) {
         localStorage.setItem("theme", "dark");
-        themeIcon.src = "image/moon.jpg";
+        themeIcon.src = sunIcon; // show sun icon
     } else {
         localStorage.setItem("theme", "light");
-        themeIcon.src = "image/sun.jpg";
+        themeIcon.src = moonIcon; // show moon icon
     }
 
-    // Optional: Close mobile nav if open when toggling theme
-    if (navBar.classList.contains("show")) {
-        navBar.classList.remove("show");
-    }
+    // Close mobile nav if open
+    navBar.classList.remove("show");
 });
